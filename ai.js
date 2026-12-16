@@ -10,7 +10,7 @@
       heroTitle:"روزت را با حس خوب شروع کن",heroDesc:"هدفت را بنویس؛ یک برنامه واقعی و قابل انجام تحویل بگیر، قدم‌به‌قدم پیش برو و موفقیت‌های کوچک را جشن بگیر.",
       stepOne:"مرحله ۱ · شروع تازه",requestTitle:"امروز دوست داری به چه چیزی برسی؟",requestLabel:"درخواست یا هدف تو",
       requestPlaceholder:"مثلاً: امروز ۳ ساعت وقت دارم؛ می‌خواهم درس بخوانم، ورزش کنم و به کارهای شخصی برسم.",
-      tryExample:"از این‌ها شروع کن:",timeAvailable:"چقدر وقت داری؟",energyLevel:"انرژی امروزت چطوره؟",
+      tryExample:"از این‌ها شروع کن:",exampleToday:"برنامه امروز",exampleHabit:"عادت تازه",exampleSort:"مرتب‌کردن ذهن",time30:"۳۰ دقیقه",time60:"۱ ساعت",time90:"۱.۵ ساعت",time120:"۲ ساعت",time180:"۳ ساعت",time240:"۴ ساعت",time300:"۵ ساعت",time480:"تمام روز",timer25:"۲۵ دقیقه",timer50:"۵۰ دقیقه",timeAvailable:"چقدر وقت داری؟",energyLevel:"انرژی امروزت چطوره؟",
       energyLow:"کم؛ برنامه سبک",energyNormal:"معمولی؛ متعادل",energyHigh:"زیاد؛ آماده پیشرفت",
       planMode:"تمرکز اصلی برنامه",modeBalanced:"متعادل؛ ترکیبی از همه‌چیز",modeWork:"کار و بهره‌وری",modeStudy:"یادگیری و مطالعه",modeWellbeing:"سلامت و حال خوب",
       useContextTitle:"از کارها و عادت‌های LifeOS من هم استفاده کن",useContextDesc:"فقط عنوان کارها و عادت‌ها ارسال می‌شود؛ یادداشت‌ها و اطلاعات مالی ارسال نمی‌شوند.",
@@ -41,7 +41,7 @@
       heroTitle:"Make today feel a little brighter",heroDesc:"Tell us what matters. Get a realistic plan, take it one step at a time, and celebrate the small wins.",
       stepOne:"STEP 1 · A FRESH START",requestTitle:"What would make today a good day?",requestLabel:"Your request or goal",
       requestPlaceholder:"Example: I have three hours today. I want to study, exercise, and take care of a few personal tasks.",
-      tryExample:"Start with an idea:",timeAvailable:"How much time do you have?",energyLevel:"How is your energy today?",
+      tryExample:"Start with an idea:",exampleToday:"Plan my day",exampleHabit:"Build a habit",exampleSort:"Clear my mind",time30:"30 minutes",time60:"1 hour",time90:"1.5 hours",time120:"2 hours",time180:"3 hours",time240:"4 hours",time300:"5 hours",time480:"All day",timer25:"25 min",timer50:"50 min",timeAvailable:"How much time do you have?",energyLevel:"How is your energy today?",
       energyLow:"Low · Keep it light",energyNormal:"Steady · Balanced",energyHigh:"High · Ready to go",
       planMode:"Main focus",modeBalanced:"Balanced · A bit of everything",modeWork:"Work and productivity",modeStudy:"Learning and study",modeWellbeing:"Health and wellbeing",
       useContextTitle:"Use my LifeOS tasks and habits too",useContextDesc:"Only task and habit titles are sent. Notes and financial data are never sent.",
@@ -72,7 +72,7 @@
       heroTitle:"ابدأ يومك بطاقة أجمل",heroDesc:"اكتب ما يهمك، واحصل على خطة واقعية، وتقدم خطوة بخطوة واحتفل بإنجازاتك الصغيرة.",
       stepOne:"الخطوة ١ · بداية جديدة",requestTitle:"ما الذي يجعل يومك أفضل؟",requestLabel:"طلبك أو هدفك",
       requestPlaceholder:"مثال: لدي ثلاث ساعات اليوم وأريد الدراسة والرياضة وإنجاز بعض المهام الشخصية.",
-      tryExample:"ابدأ بفكرة:",timeAvailable:"كم من الوقت لديك؟",energyLevel:"كيف طاقتك اليوم؟",
+      tryExample:"ابدأ بفكرة:",exampleToday:"خطة اليوم",exampleHabit:"عادة جديدة",exampleSort:"ترتيب الأفكار",time30:"٣٠ دقيقة",time60:"ساعة",time90:"ساعة ونصف",time120:"ساعتان",time180:"٣ ساعات",time240:"٤ ساعات",time300:"٥ ساعات",time480:"طوال اليوم",timer25:"٢٥ دقيقة",timer50:"٥٠ دقيقة",timeAvailable:"كم من الوقت لديك؟",energyLevel:"كيف طاقتك اليوم؟",
       energyLow:"منخفضة · خطة خفيفة",energyNormal:"عادية · متوازنة",energyHigh:"عالية · مستعد للإنجاز",
       planMode:"التركيز الأساسي",modeBalanced:"متوازن · مزيج من كل شيء",modeWork:"العمل والإنتاجية",modeStudy:"التعلم والدراسة",modeWellbeing:"الصحة والعافية",
       useContextTitle:"استخدم مهامي وعاداتي في LifeOS أيضاً",useContextDesc:"يتم إرسال عناوين المهام والعادات فقط. لا يتم إرسال الملاحظات أو البيانات المالية.",
@@ -361,9 +361,27 @@
     }
   });
 
+  const examplePrompts={
+    today:{
+      fa:"امروز ۳ ساعت وقت دارم. باید خرید کنم، ورزش کنم و برای جلسه فردا آماده شوم.",
+      en:"I have three hours today. I need to shop, exercise, and prepare for tomorrow's meeting.",
+      ar:"لدي ثلاث ساعات اليوم. أحتاج إلى التسوق وممارسة الرياضة والاستعداد لاجتماع الغد."
+    },
+    habit:{
+      fa:"می‌خواهم در ۳۰ روز زبان انگلیسی را منظم تمرین کنم. یک برنامه سبک و قابل ادامه پیشنهاد بده.",
+      en:"I want to practice English consistently for 30 days. Suggest a light, sustainable plan.",
+      ar:"أريد ممارسة اللغة الإنجليزية بانتظام لمدة ٣٠ يوماً. اقترح خطة خفيفة قابلة للاستمرار."
+    },
+    sort:{
+      fa:"کارهایم زیاد شده و نمی‌دانم از کجا شروع کنم. کمک کن اولویت‌بندی کنم.",
+      en:"I have too many tasks and don't know where to start. Help me prioritize.",
+      ar:"لدي الكثير من المهام ولا أعرف من أين أبدأ. ساعدني في ترتيب الأولويات."
+    }
+  };
   document.querySelectorAll("[data-example]").forEach((button)=>{
     button.addEventListener("click",()=>{
-      $("goalInput").value=button.dataset.example||"";
+      const key=button.dataset.example;
+      $("goalInput").value=(examplePrompts[key]&&examplePrompts[key][language])||"";
       $("goalInput").focus();
     });
   });
