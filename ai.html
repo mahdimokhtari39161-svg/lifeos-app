@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101426">
+  <meta name="description" content="LifeOS AI turns your goals into a realistic daily plan.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./ai.css">
+  <title>همیار هوشمند | LifeOS</title>
+  <script src="./ai-config.js"></script>
+  <script src="./ai.js" defer></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="./index.html" aria-label="LifeOS home">
+        <span class="brand-mark">L</span>
+        <span><strong>LifeOS</strong><small>YOUR EVERYDAY HUB</small></span>
+      </a>
+      <nav class="top-links">
+        <a href="./index.html" data-i18n="backHome">بازگشت به LifeOS</a>
+        <span class="language-pill" id="languagePill">FA</span>
+      </nav>
+    </header>
+
+    <main>
+      <section class="intro">
+        <div class="eyebrow"><span>✦</span> LIFEOS AI</div>
+        <h1 data-i18n="heroTitle">از فکرهای شلوغ تا برنامه‌ی روشن</h1>
+        <p data-i18n="heroDesc">هدفت را بنویس؛ دستیار هوشمند آن را به چند قدم واقعی و قابل انجام تبدیل می‌کند.</p>
+      </section>
+
+      <div class="content-grid">
+        <section class="planner-card">
+          <div class="card-heading">
+            <div>
+              <span class="step-label" data-i18n="stepOne">مرحله ۱</span>
+              <h2 data-i18n="requestTitle">چه کاری می‌خواهی انجام بدهی؟</h2>
+            </div>
+            <span class="sparkle">✦</span>
+          </div>
+
+          <form id="plannerForm">
+            <label class="field-label" for="goalInput" data-i18n="requestLabel">درخواست یا هدف تو</label>
+            <textarea id="goalInput" maxlength="3000" required data-i18n-placeholder="requestPlaceholder" placeholder="مثلاً: امروز ۳ ساعت وقت دارم؛ خرید، ورزش و آماده‌کردن یک ارائه را هم باید انجام بدهم."></textarea>
+            <div class="examples">
+              <span data-i18n="tryExample">مثال:</span>
+              <button type="button" data-example="امروز ۳ ساعت وقت دارم. باید خرید کنم، ورزش کنم و برای جلسه فردا آماده شوم.">برنامه‌ریزی امروز</button>
+              <button type="button" data-example="می‌خواهم در ۳۰ روز زبان انگلیسی را منظم تمرین کنم. یک برنامه سبک و قابل ادامه پیشنهاد بده.">ساخت عادت جدید</button>
+              <button type="button" data-example="کارهایم زیاد شده و نمی‌دانم از کجا شروع کنم. کمک کن اولویت‌بندی کنم.">اولویت‌بندی کارها</button>
+            </div>
+
+            <label class="context-option">
+              <input id="useContext" type="checkbox">
+              <span>
+                <strong data-i18n="useContextTitle">از کارها و عادت‌های LifeOS من هم استفاده کن</strong>
+                <small data-i18n="useContextDesc">فقط عنوان کارها و عادت‌ها ارسال می‌شود؛ یادداشت‌ها و اطلاعات مالی ارسال نمی‌شوند.</small>
+              </span>
+            </label>
+
+            <button class="primary-button" id="submitButton" type="submit">
+              <span data-i18n="makePlan">✦ ساخت برنامه با هوش مصنوعی</span>
+              <span class="button-arrow">←</span>
+            </button>
+          </form>
+          <div class="privacy-line"><span>🔒</span><span data-i18n="privacyLine">کلید AI در سرور نگهداری می‌شود. اطلاعاتت فقط با انتخاب خودت برای برنامه‌ریزی فرستاده می‌شود.</span></div>
+        </section>
+
+        <aside class="side-column">
+          <section class="status-card">
+            <div class="status-heading">
+              <span class="status-dot" id="statusDot"></span>
+              <strong data-i18n="connectionTitle">وضعیت اتصال هوش مصنوعی</strong>
+            </div>
+            <p id="apiStatus" data-i18n="notConfigured">اتصال سرور AI هنوز تنظیم نشده است.</p>
+            <small data-i18n="setupHint">پس از استقرار API و ثبت کلید در متغیرهای محیطی سرور، آدرس API را در ai-config.js قرار بده.</small>
+          </section>
+
+          <section class="tips-card">
+            <div class="tips-icon">✧</div>
+            <h3 data-i18n="goodPromptTitle">برای نتیجه بهتر</h3>
+            <ul>
+              <li data-i18n="tipOne">مدت زمانی را که در اختیار داری مشخص کن.</li>
+              <li data-i18n="tipTwo">کارهای ضروری و مهلت‌ها را بنویس.</li>
+              <li data-i18n="tipThree">برنامه واقع‌بینانه بخواه، نه فشرده و غیرممکن.</li>
+            </ul>
+          </section>
+        </aside>
+      </div>
+
+      <section class="result-card" id="resultCard" hidden>
+        <div class="result-heading">
+          <div>
+            <span class="step-label" data-i18n="stepTwo">مرحله ۲</span>
+            <h2 data-i18n="yourPlan">برنامه پیشنهادی تو</h2>
+          </div>
+          <span class="result-sparkle">✦</span>
+        </div>
+        <p class="plan-summary" id="planSummary"></p>
+        <div class="suggestions" id="suggestions"></div>
+        <div class="result-actions">
+          <button class="primary-button" id="addTasksButton" type="button" data-i18n="addSelected">افزودن کارهای انتخاب‌شده به LifeOS</button>
+          <span class="small-muted" data-i18n="reviewNote">قبل از ذخیره، پیشنهادها را بررسی و انتخاب کن.</span>
+        </div>
+        <p class="save-status" id="saveStatus" role="status"></p>
+      </section>
+
+      <footer class="footer-note">
+        <span>LifeOS · AI Planner</span>
+        <span data-i18n="disclaimer">پیشنهادهای هوش مصنوعی را پیش از اجرا بررسی کن.</span>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>
