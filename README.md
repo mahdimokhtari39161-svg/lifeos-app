@@ -13,23 +13,38 @@ LifeOS is a mobile-first, installable Progressive Web App (PWA) for everyday pro
 - Dark/light theme and local JSON backup/restore
 - Installable PWA with offline app-shell caching
 
-## AI daily planner (MVP)
+## AI daily planner
 
-The \`ai.html\` page adds a daily planning assistant. A user writes a goal, receives an AI-generated plan with prioritized tasks and time estimates, then chooses which tasks to add to the existing LifeOS task list.
+The `ai.html` page is the LifeOS AI companion and can be installed as a Progressive Web App. It connects to a Node.js API on Render and uses Groq's OpenAI-compatible Chat Completions API.
 
-The frontend uses the server endpoint \`POST /api/ai/plan\`. The Node backend is in \`server/\` and connects to GroqCloud through its OpenAI-compatible Chat Completions API.
+### What it can do
 
-### Important: live AI is not active until configured
+- Turn a goal into a prioritized, time-estimated plan.
+- Adapt suggestions to available time, energy level, focus area, and break preference.
+- Optionally use open task titles and habit titles from LifeOS. Notes and financial data are never sent.
+- Save the latest six plans in this browser, reopen them, and copy a plan.
+- Add selected AI suggestions to the LifeOS task list with priority, estimate, and optional note.
+- Run a 25- or 50-minute focus timer and count completed sessions locally.
+- Support Persian, English, and Arabic, with responsive RTL/LTR layouts.
 
-GitHub Pages hosts static files only; it cannot run the Node API. To enable live AI:
+### Live services
 
-1. Deploy \`server/\` as a Render Web Service with root directory \`server\`, build command \`npm install\`, and start command \`npm start\`.
-2. Add \`GROQ_API_KEY\` as a secret environment variable in Render. Set \`GROQ_MODEL\` to \`openai/gpt-oss-120b\` (or another model available to your account with JSON Object Mode).
-3. Test the service at \`https://YOUR-SERVICE.onrender.com/health\`.
-4. Set \`window.LIFEOS_AI_API_URL\` in root \`ai-config.js\` to the public API service URL.
-5. Commit the public API URL to GitHub. Never add the Groq API key to this repository or frontend JavaScript.
+The current feature branch is deployed to Render for preview:
 
-See [server/README.md](server/README.md) for deployment details and [docs/AI_PLANNER.md](docs/AI_PLANNER.md) for the MVP architecture.
+- Frontend: [LifeOS AI Planner](https://lifeos-ai-frontend-6xaw.onrender.com/ai.html)
+- API health endpoint: [LifeOS AI API](https://lifeos-ai-api-0xeq.onrender.com/health)
+
+The API requires the `GROQ_API_KEY` secret in the Render Web Service environment. The selected model is configured through `GROQ_MODEL`. Never add the Groq key to GitHub, browser code, local storage, or a public issue.
+
+### Deploy the API
+
+1. Deploy `server/` as a Render Web Service with root directory `server`, build command `npm install`, and start command `npm start`.
+2. Add `GROQ_API_KEY` as a secret environment variable in Render.
+3. Set `GROQ_MODEL` to a model available to your Groq account that supports JSON Object Mode.
+4. Set `ALLOWED_ORIGINS` to the exact public frontend origins.
+5. Keep the public API URL in `ai-config.js`; it is not a secret.
+
+See [server/README.md](server/README.md) for deployment details and [docs/AI_PLANNER.md](docs/AI_PLANNER.md) for the architecture.
 
 ## Publish the frontend with GitHub Pages
 
