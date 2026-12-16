@@ -46,7 +46,7 @@
       task:'مهمة', noSearch:'لا توجد نتائج مطابقة.', searchResults:'نتائج البحث', calculatorError:'التعبير الحسابي غير صالح.', required:'يرجى ملء هذا الحقل.', select:'اختر', today:'اليوم', done:'مكتمل', pending:'قيد الانتظار', activityTask:'تمت إضافة مهمة جديدة', activityNote:'تم حفظ الملاحظة', activityMoney:'تم حفظ معاملة جديدة', appVersion:'نسخة تجريبية 0.1.0', allDataLocal:'لا حاجة إلى حساب؛ بياناتك محفوظة حالياً على هذا الجهاز.'
     }
   };
-  const defaults = {lang:'fa',theme:'dark',currency:'EUR',tasks:[],notes:[],transactions:[],habits:[],activity:[]};
+  const defaults = {lang:'fa',theme:'light',currency:'EUR',tasks:[],notes:[],transactions:[],habits:[],activity:[]};
   let state = loadState();
   let currentView = 'home';
   let taskFilter = 'all';
