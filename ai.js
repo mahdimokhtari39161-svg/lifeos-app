@@ -22,7 +22,7 @@
       tipTwo: "کارهای ضروری و مهلت‌ها را بنویس.", tipThree: "برنامه واقع‌بینانه بخواه، نه فشرده و غیرممکن.",
       stepTwo: "مرحله ۲", yourPlan: "برنامه پیشنهادی تو", addSelected: "افزودن کارهای انتخاب‌شده به LifeOS",
       reviewNote: "قبل از ذخیره، پیشنهادها را بررسی و انتخاب کن.", disclaimer: "پیشنهادهای هوش مصنوعی را پیش از اجرا بررسی کن.",
-      ready: "آماده اتصال به API هستیم.", missing: "آدرس سرور AI تنظیم نشده است. ابتدا بک‌اند را مستقر کن.",
+      ready: "اتصال Groq فعال است؛ آماده ساخت برنامه هستیم.", serverNoKey: "سرور روشن است، اما کلید Groq هنوز در تنظیمات Render ثبت نشده است.", healthFailed: "ارتباط با سرور برقرار نشد؛ وضعیت Render را بررسی کن.", missing: "آدرس سرور AI تنظیم نشده است. ابتدا بک‌اند را مستقر کن.",
       enterGoal: "اول درخواستت را بنویس.", loading: "در حال ساخت برنامه…", requestFailed: "ساخت برنامه انجام نشد. اتصال API را بررسی کن.",
       serverUnavailable: "سرور هوش مصنوعی در دسترس نیست یا کلید API تنظیم نشده است.",
       priorityHigh: "اولویت بالا", priorityMedium: "اولویت متوسط", priorityLow: "اولویت پایین",
@@ -43,7 +43,7 @@
       tipTwo: "Include urgent tasks and deadlines.", tipThree: "Ask for a realistic plan, not an impossible schedule.",
       stepTwo: "STEP 2", yourPlan: "Your suggested plan", addSelected: "Add selected tasks to LifeOS",
       reviewNote: "Review and select suggestions before saving.", disclaimer: "Review AI suggestions before acting on them.",
-      ready: "Ready to connect to the API.", missing: "The AI server URL is not set. Deploy the backend first.",
+      ready: "Groq is connected and ready to build a plan.", serverNoKey: "The server is online, but the Groq key has not been added in Render yet.", healthFailed: "Could not reach the API server. Check the Render service.", missing: "The AI server URL is not set. Deploy the backend first.",
       enterGoal: "Write your request first.", loading: "Building your plan…", requestFailed: "Could not build the plan. Check the API connection.",
       serverUnavailable: "The AI server is unavailable or its API key is not configured.",
       priorityHigh: "High priority", priorityMedium: "Medium priority", priorityLow: "Low priority",
@@ -64,7 +64,7 @@
       tipTwo: "اكتب المهام العاجلة والمواعيد النهائية.", tipThree: "اطلب خطة واقعية.",
       stepTwo: "الخطوة ٢", yourPlan: "خطتك المقترحة", addSelected: "أضف المهام المحددة إلى LifeOS",
       reviewNote: "راجع الاقتراحات وحددها قبل الحفظ.", disclaimer: "راجع اقتراحات الذكاء الاصطناعي قبل تنفيذها.",
-      ready: "جاهز للاتصال بواجهة API.", missing: "عنوان خادم AI غير مضبوط. انشر الخادم أولاً.",
+      ready: "اتصال Groq جاهز لإنشاء الخطة.", serverNoKey: "الخادم يعمل، لكن مفتاح Groq لم تتم إضافته في Render بعد.", healthFailed: "تعذر الاتصال بالخادم. تحقق من خدمة Render.", missing: "عنوان خادم AI غير مضبوط. انشر الخادم أولاً.",
       enterGoal: "اكتب طلبك أولاً.", loading: "جارٍ إعداد الخطة…", requestFailed: "تعذر إعداد الخطة. تحقق من اتصال API.",
       serverUnavailable: "خادم AI غير متاح أو لم يتم إعداد مفتاح API.",
       priorityHigh: "أولوية عالية", priorityMedium: "أولوية متوسطة", priorityLow: "أولوية منخفضة",
@@ -103,11 +103,21 @@
     $("statusDot").classList.toggle("ready", Boolean(ready));
   }
 
-  if (API_BASE) {
-    setStatus(t("ready"), true);
-  } else {
-    setStatus(t("missing"), false);
+  async function checkApiStatus() {
+    if (!API_BASE) {
+      setStatus(t("missing"), false);
+      return;
+    }
+    try {
+      const response = await fetch(API_BASE + "/health", { method: "GET", cache: "no-store" });
+      const health = await response.json().catch(() => ({}));
+      if (!response.ok || health.ok !== true) throw new Error(t("healthFailed"));
+      setStatus(health.aiConfigured ? t("ready") : t("serverNoKey"), Boolean(health.aiConfigured));
+    } catch (_) {
+      setStatus(t("healthFailed"), false);
+    }
   }
+  checkApiStatus();
 
   function safeContext() {
     const state = readAppState();
