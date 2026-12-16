@@ -405,7 +405,7 @@
       });
     });
     if(!saveAppState(state)){$("saveStatus").textContent=t("requestFailed");return;}
-    $("saveStatus").textContent=additions.length?t("saved").replace("کارهای انتخاب‌شده",additions.length+t("addedCount")):t("noNewTasks");
+    $("saveStatus").textContent=additions.length?String(additions.length)+t("addedCount"):t("noNewTasks");
   });
 
   function planText(){
