@@ -1,12 +1,12 @@
-# LifeOS AI API
+# LifeOS AI API — Groq
 
-This backend powers the AI daily planner at \`/api/ai/plan\`.
+This backend powers the AI daily planner at \`/api/ai/plan\` using GroqCloud's OpenAI-compatible Chat Completions API.
 
 ## Run locally
 
 1. Install Node.js 20 or newer.
 2. In this directory, run \`npm install\`.
-3. Copy \`.env.example\` to \`.env\` and add your API key to \`OPENAI_API_KEY\`.
+3. Copy \`.env.example\` to \`.env\` and add your Groq key to \`GROQ_API_KEY\`.
 4. Run \`npm run dev\`.
 
 The API listens on port 8787 by default. The health endpoint is \`GET /health\`.
@@ -20,14 +20,14 @@ Create a **Web Service** from this GitHub repository.
 - Start command: \`npm start\`
 - Runtime: Node
 
-Add these environment variables in the Render dashboard:
+Add these environment variables in Render:
 
-- \`OPENAI_API_KEY\`: your secret API key
-- \`OPENAI_MODEL\`: \`gpt-6.3-astra\` (or a model enabled for your API account)
+- \`GROQ_API_KEY\`: your GroqCloud API key (secret)
+- \`GROQ_MODEL\`: \`openai/gpt-oss-120b\` (or another model available to your Groq account with JSON Object Mode)
 - \`ALLOWED_ORIGINS\`: \`https://mahdimokhtari39161-svg.github.io\`
-- \`NODE_VERSION\`: \`20\` (if required by the service settings)
+- \`NODE_VERSION\`: \`20\` (if required by service settings)
 
-After deployment, test \`https://YOUR-SERVICE.onrender.com/health\`. It should return \`ok: true\` and \`aiConfigured: true\`.
+After deployment, test \`https://YOUR-SERVICE.onrender.com/health\`. It should return \`ok: true\`, \`aiConfigured: true\`, and \`provider: "groq"\`.
 
 Then edit the root \`ai-config.js\` file and set:
 
@@ -35,7 +35,7 @@ Then edit the root \`ai-config.js\` file and set:
 window.LIFEOS_AI_API_URL = "https://YOUR-SERVICE.onrender.com";
 \`\`\`
 
-Commit that public service URL to GitHub. Do not put the API key in \`ai-config.js\`, GitHub source files, or browser storage.
+Commit only the public service URL. Never put the Groq API key in \`ai-config.js\`, GitHub source files, or browser storage.
 
 ## Privacy and safety
 
