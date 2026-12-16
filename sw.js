@@ -1,5 +1,5 @@
 /* LifeOS offline shell. Data is stored separately in the browser's localStorage. */
-const CACHE_NAME = 'lifeos-shell-v2';
+const CACHE_NAME = 'lifeos-shell-v3';
 const APP_SHELL = [
   './',
   './index.html',
