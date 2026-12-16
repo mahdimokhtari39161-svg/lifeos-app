@@ -6,13 +6,13 @@ The AI planner is a separate page at \`ai.html\` so the existing LifeOS modules 
 
 - Accepts a goal or a natural-language request.
 - Optionally sends open task titles and habit titles after an explicit opt-in.
-- Calls the server-side OpenAI Responses API.
+- Calls the server-side Groq Chat Completions API.
 - Displays a structured plan with task priorities and time estimates.
 - Lets the user select suggested tasks and save them into the existing \`lifeos-v1\` browser state.
 
 ## Local and hosted setup
 
-See \`server/README.md\`. The AI provider key belongs only in the backend host's environment variables. GitHub Pages can host the frontend but cannot run the Node API.
+See \`server/README.md\`. The Groq API key belongs only in the backend host's environment variables. GitHub Pages can host the frontend but cannot run the Node API.
 
 The frontend API base URL is configured in \`ai-config.js\`. An empty value intentionally keeps live requests disabled until a backend has been deployed.
 
