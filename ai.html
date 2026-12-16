@@ -50,23 +50,23 @@
             <textarea id="goalInput" maxlength="3000" required data-i18n-placeholder="requestPlaceholder" placeholder="مثلاً: امروز ۳ ساعت وقت دارم؛ می‌خواهم درس بخوانم، ورزش کنم و به کارهای شخصی برسم."></textarea>
             <div class="examples">
               <span data-i18n="tryExample">از این‌ها شروع کن:</span>
-              <button type="button" data-example="امروز ۳ ساعت وقت دارم. باید خرید کنم، ورزش کنم و برای جلسه فردا آماده شوم.">☀ برنامه امروز</button>
-              <button type="button" data-example="می‌خواهم در ۳۰ روز زبان انگلیسی را منظم تمرین کنم. یک برنامه سبک و قابل ادامه پیشنهاد بده.">🌱 عادت تازه</button>
-              <button type="button" data-example="کارهایم زیاد شده و نمی‌دانم از کجا شروع کنم. کمک کن اولویت‌بندی کنم.">✨ مرتب‌کردن ذهن</button>
+              <button type="button" data-example="today" data-i18n="exampleToday">☀ برنامه امروز</button>
+              <button type="button" data-example="habit" data-i18n="exampleHabit">🌱 عادت تازه</button>
+              <button type="button" data-example="sort" data-i18n="exampleSort">✨ مرتب‌کردن ذهن</button>
             </div>
 
             <div class="preferences">
               <div class="form-field">
                 <label class="field-label" for="availableTime" data-i18n="timeAvailable">چقدر وقت داری؟</label>
                 <select class="field" id="availableTime">
-                  <option value="30">۳۰ دقیقه</option>
-                  <option value="60">۱ ساعت</option>
-                  <option value="90">۱.۵ ساعت</option>
-                  <option value="120">۲ ساعت</option>
-                  <option value="180" selected>۳ ساعت</option>
-                  <option value="240">۴ ساعت</option>
-                  <option value="300">۵ ساعت</option>
-                  <option value="480">تمام روز</option>
+                  <option value="30" data-i18n="time30">۳۰ دقیقه</option>
+                  <option value="60" data-i18n="time60">۱ ساعت</option>
+                  <option value="90" data-i18n="time90">۱.۵ ساعت</option>
+                  <option value="120" data-i18n="time120">۲ ساعت</option>
+                  <option value="180" selected data-i18n="time180">۳ ساعت</option>
+                  <option value="240" data-i18n="time240">۴ ساعت</option>
+                  <option value="300" data-i18n="time300">۵ ساعت</option>
+                  <option value="480" data-i18n="time480">تمام روز</option>
                 </select>
               </div>
               <div class="form-field">
@@ -127,7 +127,7 @@
             <p data-i18n="focusDesc">یک بازه کوتاه انتخاب کن و فقط روی همان کار بمان.</p>
             <div class="timer-display" id="timerDisplay" aria-live="off">25:00</div>
             <div class="timer-controls">
-              <select id="timerPreset" class="timer-preset" aria-label="Focus duration"><option value="25">25 min</option><option value="50">50 min</option></select>
+              <select id="timerPreset" class="timer-preset" aria-label="Focus duration"><option value="25" data-i18n="timer25">25 min</option><option value="50" data-i18n="timer50">50 min</option></select>
               <button id="timerStartButton" class="timer-start" type="button" data-i18n="startTimer">شروع تمرکز</button>
               <button id="timerResetButton" class="timer-reset" type="button" aria-label="Reset timer">↺</button>
             </div>
