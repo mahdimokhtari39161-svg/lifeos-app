@@ -6,7 +6,7 @@ import OpenAI from "openai";
 
 const app = express();
 const port = Number(process.env.PORT || 8787);
-const model = process.env.OPENAI_MODEL || "gpt-6.3-astra";
+const model = process.env.GROQ_MODEL || "openai/gpt-oss-120b";
 const allowedOrigins = new Set(
   String(process.env.ALLOWED_ORIGINS || "http://localhost:3000")
     .split(",").map((value) => value.trim()).filter(Boolean)
@@ -30,36 +30,18 @@ app.use(rateLimit({
   legacyHeaders: false
 }));
 
-const planSchema = {
-  type: "object",
-  additionalProperties: false,
-  properties: {
-    summary: { type: "string" },
-    tasks: {
-      type: "array",
-      items: {
-        type: "object",
-        additionalProperties: false,
-        properties: {
-          title: { type: "string" },
-          priority: { type: "string", enum: ["high", "medium", "low"] },
-          estimated_minutes: { type: "integer" },
-          note: { type: "string" }
-        },
-        required: ["title", "priority", "estimated_minutes", "note"]
-      }
-    }
-  },
-  required: ["summary", "tasks"]
-};
+const appClient = () => new OpenAI({
+  apiKey: process.env.GROQ_API_KEY,
+  baseURL: "https://api.groq.com/openai/v1"
+});
 
 app.get("/health", (_req, res) => {
-  res.json({ ok: true, service: "lifeos-ai-api", aiConfigured: Boolean(process.env.OPENAI_API_KEY) });
+  res.json({ ok: true, service: "lifeos-ai-api", aiConfigured: Boolean(process.env.GROQ_API_KEY), provider: "groq" });
 });
 
 app.post("/api/ai/plan", async (req, res) => {
-  if (!process.env.OPENAI_API_KEY) {
-    return res.status(503).json({ error: "AI service is not configured yet." });
+  if (!process.env.GROQ_API_KEY) {
+    return res.status(503).json({ error: "Groq AI service is not configured yet." });
   }
 
   const goal = typeof req.body?.goal === "string" ? req.body.goal.trim() : "";
@@ -79,46 +61,48 @@ app.post("/api/ai/plan", async (req, res) => {
     : [];
 
   const languageName = language === "fa" ? "Persian" : language === "ar" ? "Arabic" : "English";
-  const input = [
-    "User's goal:",
-    goal,
-    "",
-    "Existing open tasks (may be empty):",
-    JSON.stringify(tasks),
-    "",
-    "Existing habits (may be empty):",
-    JSON.stringify(habits),
-    "",
-    "Create a practical daily or short-term plan. Do not invent fixed appointments or deadlines."
-  ].join("\n");
-
-  try {
-    const client = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
-    const response = await client.responses.create({
-      model,
-      instructions:
+  const messages = [
+    {
+      role: "system",
+      content:
         "You are LifeOS, a practical personal planning assistant. Respond in " + languageName + ". " +
         "Be supportive, concise, realistic, and specific. Break the user's goal into actionable tasks. " +
         "Prioritize urgent or important work, estimate reasonable minutes, and avoid impossible schedules. " +
-        "Do not give medical, legal, or investment advice. If the request lacks enough information, state a reasonable assumption in the summary. " +
-        "Return only the structured plan matching the required schema.",
-      input,
-      text: {
-        format: {
-          type: "json_schema",
-          name: "lifeos_daily_plan",
-          strict: true,
-          schema: planSchema
-        }
-      },
-      max_output_tokens: 1200
+        "Do not invent fixed appointments or deadlines. Do not give medical, legal, or investment advice. " +
+        "If the request lacks enough information, state a reasonable assumption in the summary. " +
+        "Return only a valid JSON object with this exact shape: " +
+        '{"summary":"string","tasks":[{"title":"string","priority":"high|medium|low","estimated_minutes":25,"note":"string"}]}. ' +
+        "Return at most 12 tasks. estimated_minutes must be an integer."
+    },
+    {
+      role: "user",
+      content: [
+        "User's goal:", goal,
+        "",
+        "Existing open tasks (may be empty):", JSON.stringify(tasks),
+        "",
+        "Existing habits (may be empty):", JSON.stringify(habits),
+        "",
+        "Create a practical daily or short-term plan."
+      ].join("\n")
+    }
+  ];
+
+  try {
+    const response = await appClient().chat.completions.create({
+      model,
+      messages,
+      response_format: { type: "json_object" },
+      temperature: 0.4,
+      max_completion_tokens: 1800
     });
 
-    if (response.status !== "completed" || !response.output_text) {
+    const content = response.choices?.[0]?.message?.content;
+    if (typeof content !== "string" || !content.trim()) {
       return res.status(502).json({ error: "The AI could not complete this plan. Please try again." });
     }
 
-    const plan = JSON.parse(response.output_text);
+    const plan = JSON.parse(content);
     if (!plan || typeof plan.summary !== "string" || !Array.isArray(plan.tasks)) {
       return res.status(502).json({ error: "The AI returned an invalid plan." });
     }
@@ -135,7 +119,7 @@ app.post("/api/ai/plan", async (req, res) => {
 
     return res.json({ plan });
   } catch (error) {
-    console.error("AI plan request failed:", error?.status || error?.name || "unknown");
+    console.error("Groq plan request failed:", error?.status || error?.name || "unknown");
     return res.status(502).json({ error: "The AI service is temporarily unavailable. Please try again." });
   }
 });
@@ -146,5 +130,5 @@ app.use((error, _req, res, _next) => {
 });
 
 app.listen(port, () => {
-  console.log("LifeOS AI API listening on port " + port);
+  console.log("LifeOS Groq AI API listening on port " + port);
 });
