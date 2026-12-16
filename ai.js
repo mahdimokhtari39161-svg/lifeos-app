@@ -113,11 +113,17 @@
     const state = readAppState();
     const tasks = Array.isArray(state.tasks) ? state.tasks : [];
     const habits = Array.isArray(state.habits) ? state.habits : [];
+    const now = new Date();
+    const today = [
+      now.getFullYear(),
+      String(now.getMonth() + 1).padStart(2, "0"),
+      String(now.getDate()).padStart(2, "0")
+    ].join("-");
     return {
       tasks: tasks.filter((item) => item && !item.done && typeof item.title === "string")
         .slice(0, 20).map((item) => ({ title: item.title.slice(0, 120), done: false })),
       habits: habits.filter((item) => item && typeof item.title === "string")
-        .slice(0, 12).map((item) => ({ title: item.title.slice(0, 100), doneToday: Boolean(item.doneOn) }))
+        .slice(0, 12).map((item) => ({ title: item.title.slice(0, 100), doneToday: item.doneOn === today }))
     };
   }
 
