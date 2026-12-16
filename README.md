@@ -1,45 +1,63 @@
 # LifeOS — Your Everyday Hub
 
-LifeOS is a mobile-first, installable Progressive Web App (PWA) starter for everyday productivity. It is configured for this GitHub Pages project site: `https://mahdimokhtari39161-svg.github.io/lifeos-app/`.
+LifeOS is a mobile-first, installable Progressive Web App (PWA) for everyday productivity. The project is configured for GitHub Pages:
 
-## Included in this first build
+\`https://mahdimokhtari39161-svg.github.io/lifeos-app/\`
+
+## Core features
 
 - Persian, English, and Arabic interface with RTL/LTR layout switching
-- Responsive mobile dashboard and bottom navigation
-- Task list with completion and filters
-- Notes with local create/delete
-- Income and expense tracking with selectable currency
-- Habit tracker with daily completion
+- Responsive dashboard and bottom navigation
+- Tasks, notes, income/expense tracking, and daily habits
 - Calculator, unit converter, and percentage calculator
-- Dark/light theme
-- Local JSON backup export and restore
-- PWA manifest, app icons, and a service worker for offline app-shell caching
+- Dark/light theme and local JSON backup/restore
+- Installable PWA with offline app-shell caching
 
-## Publish with GitHub Pages
+## AI daily planner
 
-1. Use the existing repository `mahdimokhtari39161-svg/lifeos-app`. Keep your other projects untouched.
-2. Upload the contents of the extracted project folder to the repository root. Make sure `index.html`, `app.js`, `styles.css`, `manifest.webmanifest`, and `sw.js` are at the root (not inside another nested folder).
-3. Commit the files to the `main` branch.
-4. Open **Settings → Pages**.
-5. Under **Build and deployment**, choose **Deploy from a branch**.
-6. Select branch **main** and folder **/(root)**, then click **Save**.
-7. Wait for the Pages deployment to complete. The site address will be `https://mahdimokhtari39161-svg.github.io/lifeos-app/`.
+The `ai.html` page is the LifeOS AI companion and can be installed as a Progressive Web App. It connects to a Node.js API on Render and uses Groq's OpenAI-compatible Chat Completions API.
 
-For the current GitHub Pages instructions, see: https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site
+### What it can do
 
-## Install on a phone
+- Turn a goal into a prioritized, time-estimated plan.
+- Adapt suggestions to available time, energy level, focus area, and break preference.
+- Optionally use open task titles and habit titles from LifeOS. Notes and financial data are never sent.
+- Save the latest six plans in this browser, reopen them, and copy a plan.
+- Add selected AI suggestions to the LifeOS task list with priority, estimate, and optional note.
+- Run a 25- or 50-minute focus timer and count completed sessions locally.
+- Support Persian, English, and Arabic, with responsive RTL/LTR layouts.
 
-- **Android / Chrome:** open the published URL, then use the browser menu and choose **Install app** or **Add to Home screen**.
-- **iPhone / Safari:** open the URL, tap **Share**, then **Add to Home Screen**.
-- The app shell is cached for offline opening after the first successful visit. Features that require a live internet connection are not part of this prototype yet.
+### Live services
 
-## Important limitations of this prototype
+The current feature branch is deployed to Render for preview:
 
-- User-created tasks, notes, expenses, and habits are stored in that browser on that device. They are not synchronized to another device and may be lost if browser storage is cleared. Export a backup regularly.
-- There is no real AI backend, login system, cloud database, payment processing, or subscription enforcement yet. Pro is a preview screen only.
-- Do not store passwords, payment card details, identity documents, or other highly sensitive information in this prototype.
-- Do not place API keys, passwords, or private credentials in this repository or in browser-side JavaScript. A future AI/payment/cloud implementation must use a secure server-side backend.
+- Frontend: [LifeOS AI Planner](https://lifeos-ai-frontend-6xaw.onrender.com/ai.html)
+- API health endpoint: [LifeOS AI API](https://lifeos-ai-api-0xeq.onrender.com/health)
+
+The API requires the `GROQ_API_KEY` secret in the Render Web Service environment. The selected model is configured through `GROQ_MODEL`. Never add the Groq key to GitHub, browser code, local storage, or a public issue.
+
+### Deploy the API
+
+1. Deploy `server/` as a Render Web Service with root directory `server`, build command `npm install`, and start command `npm start`.
+2. Add `GROQ_API_KEY` as a secret environment variable in Render.
+3. Set `GROQ_MODEL` to a model available to your Groq account that supports JSON Object Mode.
+4. Set `ALLOWED_ORIGINS` to the exact public frontend origins.
+5. Keep the public API URL in `ai-config.js`; it is not a secret.
+
+See [server/README.md](server/README.md) for deployment details and [docs/AI_PLANNER.md](docs/AI_PLANNER.md) for the architecture.
+
+## Publish the frontend with GitHub Pages
+
+In the repository, open **Settings → Pages**. Select **Deploy from a branch**, choose \`main\` and \`/(root)\`, then save. For this feature branch, review the changes before merging to \`main\`.
+
+## Privacy and current limitations
+
+- Tasks, notes, expenses, and habits remain in the browser's local storage; they are not synchronized between devices.
+- The AI planner sends no saved LifeOS context unless the user explicitly enables the context checkbox. If enabled, only open task titles and habit titles are sent. Notes and financial records are excluded.
+- The backend does not persist prompts or task context. Add authentication, per-user usage limits, billing, monitoring, and a retention policy before public commercial launch.
+- Review AI suggestions before acting on them. Do not store passwords, payment-card details, identity documents, or other highly sensitive information in this prototype.
+- The Groq API key must stay in the backend host's secret environment variables; never place it in GitHub files, browser storage, or frontend code.
 
 ## Development
 
-No build tools or package installation are required. Edit the HTML, CSS, and JavaScript directly, then commit to `main`. GitHub Pages republishes the static files.
+The frontend is plain HTML, CSS, and JavaScript. The backend requires Node.js 20 or newer; see \`server/README.md\`.

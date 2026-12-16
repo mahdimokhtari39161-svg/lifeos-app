@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fff4ee">
+  <meta name="description" content="LifeOS AI turns goals into a cheerful, realistic daily plan.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="LifeOS">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./ai.css">
+  <title>همیار هوشمند | LifeOS</title>
+  <script src="./ai-config.js"></script>
+  <script src="./ai.js" defer></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="./index.html" aria-label="LifeOS home">
+        <span class="brand-mark">L</span>
+        <span><strong>LifeOS</strong><small>YOUR EVERYDAY HUB</small></span>
+      </a>
+      <nav class="top-links">
+        <a href="./index.html" data-i18n="backHome">بازگشت به LifeOS</a>
+        <button class="install-button" id="installButton" type="button">＋ <span data-i18n="installApp">نصب اپلیکیشن</span></button>
+        <span class="language-pill" id="languagePill">FA</span>
+      </nav>
+    </header>
+
+    <main>
+      <section class="intro">
+        <div class="eyebrow"><span>✦</span> LIFEOS AI <span class="eyebrow-chip" data-i18n="happyTag">حال خوب، برنامه روشن</span></div>
+        <h1 data-i18n="heroTitle">روزت را با حس خوب شروع کن</h1>
+        <p data-i18n="heroDesc">هدفت را بنویس؛ یک برنامه واقعی و قابل انجام تحویل بگیر، قدم‌به‌قدم پیش برو و موفقیت‌های کوچک را جشن بگیر.</p>
+        <div class="intro-doodles" aria-hidden="true"><span>✿</span><span>✦</span><span>☀</span></div>
+      </section>
+
+      <div class="content-grid">
+        <section class="planner-card">
+          <div class="card-heading">
+            <div>
+              <span class="step-label" data-i18n="stepOne">مرحله ۱ · شروع تازه</span>
+              <h2 data-i18n="requestTitle">امروز دوست داری به چه چیزی برسی؟</h2>
+            </div>
+            <span class="sparkle">✦</span>
+          </div>
+
+          <form id="plannerForm">
+            <label class="field-label" for="goalInput" data-i18n="requestLabel">درخواست یا هدف تو</label>
+            <textarea id="goalInput" maxlength="3000" required data-i18n-placeholder="requestPlaceholder" placeholder="مثلاً: امروز ۳ ساعت وقت دارم؛ می‌خواهم درس بخوانم، ورزش کنم و به کارهای شخصی برسم."></textarea>
+            <div class="examples">
+              <span data-i18n="tryExample">از این‌ها شروع کن:</span>
+              <button type="button" data-example="today" data-i18n="exampleToday">☀ برنامه امروز</button>
+              <button type="button" data-example="habit" data-i18n="exampleHabit">🌱 عادت تازه</button>
+              <button type="button" data-example="sort" data-i18n="exampleSort">✨ مرتب‌کردن ذهن</button>
+            </div>
+
+            <div class="preferences">
+              <div class="form-field">
+                <label class="field-label" for="availableTime" data-i18n="timeAvailable">چقدر وقت داری؟</label>
+                <select class="field" id="availableTime">
+                  <option value="30" data-i18n="time30">۳۰ دقیقه</option>
+                  <option value="60" data-i18n="time60">۱ ساعت</option>
+                  <option value="90" data-i18n="time90">۱.۵ ساعت</option>
+                  <option value="120" data-i18n="time120">۲ ساعت</option>
+                  <option value="180" selected data-i18n="time180">۳ ساعت</option>
+                  <option value="240" data-i18n="time240">۴ ساعت</option>
+                  <option value="300" data-i18n="time300">۵ ساعت</option>
+                  <option value="480" data-i18n="time480">تمام روز</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label class="field-label" for="energyLevel" data-i18n="energyLevel">انرژی امروزت چطوره؟</label>
+                <select class="field" id="energyLevel">
+                  <option value="low" data-i18n="energyLow">کم؛ برنامه سبک</option>
+                  <option value="normal" selected data-i18n="energyNormal">معمولی؛ متعادل</option>
+                  <option value="high" data-i18n="energyHigh">زیاد؛ آماده پیشرفت</option>
+                </select>
+              </div>
+              <div class="form-field full">
+                <label class="field-label" for="planMode" data-i18n="planMode">تمرکز اصلی برنامه</label>
+                <select class="field" id="planMode">
+                  <option value="balanced" data-i18n="modeBalanced">متعادل؛ ترکیبی از همه‌چیز</option>
+                  <option value="work" data-i18n="modeWork">کار و بهره‌وری</option>
+                  <option value="study" data-i18n="modeStudy">یادگیری و مطالعه</option>
+                  <option value="wellbeing" data-i18n="modeWellbeing">سلامت و حال خوب</option>
+                </select>
+              </div>
+            </div>
+
+            <label class="context-option">
+              <input id="useContext" type="checkbox">
+              <span>
+                <strong data-i18n="useContextTitle">از کارها و عادت‌های LifeOS من هم استفاده کن</strong>
+                <small data-i18n="useContextDesc">فقط عنوان کارها و عادت‌ها ارسال می‌شود؛ یادداشت‌ها و اطلاعات مالی ارسال نمی‌شوند.</small>
+              </span>
+            </label>
+            <label class="context-option break-option">
+              <input id="includeBreaks" type="checkbox" checked>
+              <span>
+                <strong data-i18n="includeBreaks">بین کارها استراحت کوتاه بگذار</strong>
+                <small data-i18n="breakDesc">برنامه با زمان تنفس و انرژی پایدار چیده می‌شود.</small>
+              </span>
+            </label>
+
+            <button class="primary-button" id="submitButton" type="submit">
+              <span data-i18n="makePlan">✦ برنامه قشنگ امروز من را بساز</span>
+              <span class="button-arrow">←</span>
+            </button>
+          </form>
+          <div class="privacy-line"><span>🔒</span><span data-i18n="privacyLine">کلید AI در سرور می‌ماند. اطلاعاتت فقط با انتخاب خودت برای برنامه‌ریزی فرستاده می‌شود.</span></div>
+        </section>
+
+        <aside class="side-column">
+          <section class="status-card">
+            <div class="status-heading">
+              <span class="status-dot" id="statusDot"></span>
+              <strong data-i18n="connectionTitle">وضعیت دستیار هوشمند</strong>
+            </div>
+            <p id="apiStatus" data-i18n="checking">در حال بررسی اتصال…</p>
+            <small data-i18n="statusHelp">وضعیت اتصال به‌صورت خودکار بررسی می‌شود.</small>
+          </section>
+
+          <section class="focus-card">
+            <div class="focus-top"><span class="focus-icon">⏱</span><span class="focus-kicker" data-i18n="focusMode">زمان تمرکز</span><span class="focus-count" id="focusCount">۰</span></div>
+            <h3 data-i18n="focusTitle">یک قدم، با تمرکز</h3>
+            <p data-i18n="focusDesc">یک بازه کوتاه انتخاب کن و فقط روی همان کار بمان.</p>
+            <div class="timer-display" id="timerDisplay" aria-live="off">25:00</div>
+            <div class="timer-controls">
+              <select id="timerPreset" class="timer-preset" aria-label="Focus duration"><option value="25" data-i18n="timer25">25 min</option><option value="50" data-i18n="timer50">50 min</option></select>
+              <button id="timerStartButton" class="timer-start" type="button" data-i18n="startTimer">شروع تمرکز</button>
+              <button id="timerResetButton" class="timer-reset" type="button" aria-label="Reset timer">↺</button>
+            </div>
+            <small class="timer-message" id="timerMessage" data-i18n="timerReady">وقتی آماده‌ای، شروع کن 🌼</small>
+          </section>
+
+          <section class="tips-card">
+            <div class="tips-icon">✿</div>
+            <h3 data-i18n="goodPromptTitle">ترفندهای یک روز بهتر</h3>
+            <ul>
+              <li data-i18n="tipOne">مدت زمانی را که در اختیار داری مشخص کن.</li>
+              <li data-i18n="tipTwo">کارهای ضروری و مهلت‌ها را بنویس.</li>
+              <li data-i18n="tipThree">برنامه واقع‌بینانه بخواه، نه فشرده و غیرممکن.</li>
+            </ul>
+          </section>
+        </aside>
+      </div>
+
+      <section class="result-card" id="resultCard" hidden>
+        <div class="result-heading">
+          <div>
+            <span class="step-label" data-i18n="stepTwo">مرحله ۲ · وقت درخشیدن</span>
+            <h2 data-i18n="yourPlan">برنامه پیشنهادی تو</h2>
+          </div>
+          <span class="result-sparkle">🎉</span>
+        </div>
+        <p class="plan-summary" id="planSummary"></p>
+        <div class="plan-metrics">
+          <div class="metric-card"><small data-i18n="selectedTasks">کارهای انتخاب‌شده</small><strong id="selectedCount">۰</strong></div>
+          <div class="metric-card"><small data-i18n="estimatedTime">زمان تخمینی</small><strong id="totalEstimate">۰ دقیقه</strong></div>
+          <div class="metric-card"><small data-i18n="timeBudget">زمان در دسترس</small><strong id="budgetValue">۳ ساعت</strong></div>
+        </div>
+        <div class="selection-toolbar">
+          <strong data-i18n="chooseTasks">قدم‌هایی که می‌خواهی انجام بدهی</strong>
+          <div><button type="button" class="mini-button" id="selectAllButton" data-i18n="selectAll">انتخاب همه</button><button type="button" class="mini-button" id="selectNoneButton" data-i18n="selectNone">هیچ‌کدام</button></div>
+        </div>
+        <div class="progress-track"><span id="selectionProgress"></span></div>
+        <div class="suggestions" id="suggestions"></div>
+        <div class="result-actions">
+          <button class="primary-button" id="addTasksButton" type="button" data-i18n="addSelected">افزودن کارهای انتخاب‌شده به LifeOS</button>
+          <button class="secondary-button" id="copyPlanButton" type="button" data-i18n="copyPlan">کپی برنامه</button>
+          <span class="small-muted" data-i18n="reviewNote">قبل از ذخیره، پیشنهادها را بررسی و انتخاب کن.</span>
+        </div>
+        <p class="save-status" id="saveStatus" role="status"></p>
+      </section>
+
+      <section class="history-section" id="historySection">
+        <div class="history-heading"><div><span class="step-label" data-i18n="yourJourney">مسیر پیشرفت تو</span><h2 data-i18n="recentPlans">برنامه‌های اخیر</h2></div><span class="history-caption" data-i18n="historyLocal">فقط روی همین دستگاه ذخیره می‌شوند</span></div>
+        <div class="history-list" id="historyList"></div>
+      </section>
+
+      <footer class="footer-note">
+        <span>LifeOS · Make today lovely ✦</span>
+        <span data-i18n="disclaimer">پیشنهادهای هوش مصنوعی را پیش از اجرا بررسی کن.</span>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>
