@@ -5,6 +5,9 @@ on:
   push:
     branches:
       - feature/android-apk-build
+  pull_request:
+    branches:
+      - feature/ai-daily-planner
     paths:
       - '*.html'
       - '*.js'
@@ -29,7 +32,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
 
       - name: Set up Java
         uses: actions/setup-java@v4
